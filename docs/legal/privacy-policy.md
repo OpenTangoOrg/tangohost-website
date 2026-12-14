@@ -1,6 +1,6 @@
 # Connectango Privacy Policy
 
-**Last updated: November 16, 2026**
+**Last updated: November 22, 2026**
 
 ## 1. Introduction
 
@@ -30,6 +30,11 @@ When you create an account or use Connectango, we may collect the following info
 - Accommodation and hosting preferences
 - Information you choose to share with other participants
 
+**Hosting**
+- If you host: the zip code of your area and the approximate location we find for it, the neighborhood you choose to show, your hosting details (about you, house rules, the room, how many guests, languages, suggested contribution) and the nights you can't host
+- If you look for a host: the place and dates of your request, the distance you choose, and any note you add
+- Hosts' answers to hosting requests, and the stays asked for, accepted or cancelled, with any note added when cancelling
+
 **Reviews**
 - After an event, whether you would share a ride or room again with the people you shared one with
 - Any private note you add to a "Rather not" answer
@@ -45,6 +50,7 @@ We use your information to:
 - Create and manage your account
 - Connect you with other tango dancers
 - Facilitate ride sharing, room sharing, and hosting arrangements
+- Send a hosting request to the hosts within the distance you choose of the place you pick, using the approximate location of their zip code, and no longer send a traveler's requests to a host for a year after that host passes on them
 - Help event organizers coordinate participating dancers
 - Send essential notifications about your account and activities, including one email after each event when reviews open
 - Show, on members' profiles, how many rides and rooms they have shared and how many members recommend them
@@ -63,12 +69,13 @@ This may include:
 - Your name and profile information, including your Facebook and Instagram profile links if you provide them
 - Events you are participating in
 - Ride-sharing or accommodation requests
-- Hosting availability and preferences
 - Travel details you choose to share
 
 Information is shared to facilitate connections and coordination.
 
-**Your WhatsApp number is never shown on your profile.** Only the people you choose to share it with can see it, and only while you share a carpool or room share with them, until three days after the event ends. You can stop sharing it with someone at any time.
+**Your WhatsApp number is never shown on your profile.** Only the people you choose to share it with can see it, and only while you share a carpool or room share with them (until three days after the event ends) or have a confirmed stay together (until three days after the stay ends). You can stop sharing it with someone at any time.
+
+**Hosting.** When you ask for a host, the hosts in the area see your name and profile, the event, your dates and your note. Hosts aren't shown to you until they say they are available for you; you then see their name, profile links, the neighborhood they chose to show and their hosting details. A host's zip code and location are never shown to anyone. If a host passes, you are never told.
 
 **Reviews.** Your profile shows how many rides and rooms you have shared through Connectango, and, once at least three members have said they would share with you again, how many did. It never shows who reviewed you. "Rather not" answers and their private notes are seen only by the Connectango team; the person concerned is never told, and they are never shown on any profile. After a "Rather not" from either of you, Connectango no longer suggests that you share a ride or room with each other.
 
@@ -85,6 +92,7 @@ This information is provided to help organizers coordinate their events and supp
 Connectango uses third-party services to operate the platform, which may include:
 
 - **Supabase**, for authentication and secure data storage
+- **Mapbox**, for place search, maps and travel times, and for finding the area of a host's zip code (what you type in these fields is sent to Mapbox)
 - **Resend**, for transactional emails such as account verification and review reminders
 - **Cloudflare Turnstile**, for protection against automated abuse
 
