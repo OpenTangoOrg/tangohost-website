@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us — Connectango</title>
+  <meta name="description" content="Contact the Connectango team with questions, beta requests, or to report a problem." />
+  <link rel="canonical" href="https://connectango.org/contact.html" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Connectango</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="about-app.html">Product</a>
+        <a href="about-us.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="page-header">
+        <h1>Contact Us</h1>
+      </div>
+
+      <section class="content">
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="message-type">What is your message about?</label>
+            <select id="message-type" name="type" required>
+              <option value="" selected disabled>Choose a topic…</option>
+            </select>
+          </div>
+
+          <div id="message-hint" class="form-hint" aria-live="polite" hidden></div>
+
+          <div class="form-field">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" rows="8" required></textarea>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+
+        <p class="form-note">If your email app doesn't open, write to us directly at <a href="mailto:support@opentango.org">support@opentango.org</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Connectango. All rights reserved.</span>
+      <nav>
+        <a href="terms.html">Terms of Use</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="community-guidelines.html">Community Guidelines</a>
+        <a href="personal-safety.html">Personal Safety</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

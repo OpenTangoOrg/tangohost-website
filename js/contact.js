@@ -1,0 +1,141 @@
+document.addEventListener("DOMContentLoaded", function () {
+  var SUPPORT_EMAIL = "support@opentango.org";
+
+  // The dropdown shows these topics in this order. The email subject is
+  // "[tag] subject", or "[tag] label" when a topic has no subject.
+  var TOPICS = [
+    {
+      id: "question",
+      label: "Ask a question about the app",
+      tag: "QUESTION",
+      hint: "Ask us anything about how Connectango works: rides, rooms, hosting, or trust and verification."
+    },
+    {
+      id: "beta",
+      label: "Join the private beta at Valentango",
+      tag: "BETA",
+      hint: "Tell us your name and whether you're attending Valentango 2027. We'll send the invitation to the email address you send this from, so let us know if you'd prefer a different one."
+    },
+    {
+      id: "host",
+      label: "Become a host",
+      tag: "HOST",
+      hint: "Tell us your name and email address, and we'll send you an invitation link to join as a host."
+    },
+    {
+      id: "account",
+      label: "Get help with my account",
+      tag: "ACCOUNT",
+      hint: "Tell us the name and email address on your account and what you need help with, such as signing in, updating your details, or deleting your account."
+    },
+    {
+      id: "app-problem",
+      label: "Report a problem with the app",
+      tag: "APP PROBLEM",
+      hint: "Describe what you were doing, what happened, and what you expected to happen. Please include your device, its operating system version, and the app version if you know it."
+    },
+    {
+      id: "feedback",
+      label: "Share feedback or suggest a feature",
+      tag: "FEEDBACK",
+      hint: "Tell us what you like, what could be better, or what you'd like Connectango to do. If you're suggesting a feature, tell us the situation where it would help you."
+    },
+    {
+      id: "member-report",
+      label: "Report a problem with a member",
+      tag: "MEMBER REPORT",
+      hint: "Tell us the member's name, the event or arrangement involved, when it happened, and what happened. We handle reports confidentially. <strong>If you are in immediate danger, contact local emergency services.</strong> Connectango is not an emergency response service."
+    },
+    {
+      id: "security",
+      label: "Report a privacy or security concern",
+      tag: "SECURITY",
+      hint: "Describe the concern, how you came across it, and any steps to reproduce it. Please don't include passwords or other sensitive details in your message."
+    },
+    {
+      id: "event",
+      label: "Add or suggest an event to Connectango",
+      tag: "EVENT",
+      subject: "Request to add an event to Connectango",
+      hint: "Tell us the event's name, city, country, dates, and website, and whether you're the organizer."
+    },
+    {
+      id: "other",
+      label: "Other",
+      tag: "OTHER",
+      hint: "Tell us what's on your mind and we'll get back to you."
+    }
+  ];
+
+  var form = document.getElementById("contact-form");
+  var typeSelect = document.getElementById("message-type");
+  var hint = document.getElementById("message-hint");
+  var message = document.getElementById("message");
+  var error = document.getElementById("form-error");
+
+  if (!form) {
+    return;
+  }
+
+  var TYPES = {};
+  TOPICS.forEach(function (topic) {
+    TYPES[topic.id] = topic;
+    var option = document.createElement("option");
+    option.value = topic.id;
+    option.textContent = topic.label;
+    typeSelect.appendChild(option);
+  });
+
+  function showError(text) {
+    error.textContent = text;
+    error.hidden = false;
+  }
+
+  function showHint() {
+    var type = TYPES[typeSelect.value];
+    if (type) {
+      hint.innerHTML = type.hint;
+      hint.hidden = false;
+    } else {
+      hint.hidden = true;
+    }
+    error.hidden = true;
+  }
+
+  typeSelect.addEventListener("change", showHint);
+
+  // A link such as contact.html?topic=host opens with that topic chosen.
+  // Without one, the private beta topic is chosen.
+  var DEFAULT_TOPIC = "beta";
+  var match = /[?&]topic=([^&]+)/.exec(window.location.search);
+  var preset = match && decodeURIComponent(match[1]);
+  typeSelect.value = TYPES.hasOwnProperty(preset) ? preset : DEFAULT_TOPIC;
+  showHint();
+
+  message.addEventListener("input", function () {
+    error.hidden = true;
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var type = TYPES[typeSelect.value];
+    var body = message.value.trim();
+
+    if (!type) {
+      showError("Please choose what your message is about.");
+      typeSelect.focus();
+      return;
+    }
+    if (!body) {
+      showError("Please write your message.");
+      message.focus();
+      return;
+    }
+
+    window.location.href =
+      "mailto:" + SUPPORT_EMAIL +
+      "?subject=" + encodeURIComponent("[" + type.tag + "] " + (type.subject || type.label)) +
+      "&body=" + encodeURIComponent(body);
+  });
+});
