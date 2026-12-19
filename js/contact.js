@@ -104,13 +104,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
   typeSelect.addEventListener("change", showHint);
 
-  // A link such as contact.html?topic=beta opens with that topic chosen.
+  // A link such as contact.html?topic=host opens with that topic chosen.
+  // Without one, the private beta topic is chosen.
+  var DEFAULT_TOPIC = "beta";
   var match = /[?&]topic=([^&]+)/.exec(window.location.search);
   var preset = match && decodeURIComponent(match[1]);
-  if (preset && TYPES.hasOwnProperty(preset)) {
-    typeSelect.value = preset;
-    showHint();
-  }
+  typeSelect.value = TYPES.hasOwnProperty(preset) ? preset : DEFAULT_TOPIC;
+  showHint();
 
   message.addEventListener("input", function () {
     error.hidden = true;
