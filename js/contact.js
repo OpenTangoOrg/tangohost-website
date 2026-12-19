@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
     error.hidden = false;
   }
 
-  typeSelect.addEventListener("change", function () {
+  function showHint() {
     var type = TYPES[typeSelect.value];
     if (type) {
       hint.innerHTML = type.hint;
@@ -100,7 +100,17 @@ document.addEventListener("DOMContentLoaded", function () {
       hint.hidden = true;
     }
     error.hidden = true;
-  });
+  }
+
+  typeSelect.addEventListener("change", showHint);
+
+  // A link such as contact.html?topic=beta opens with that topic chosen.
+  var match = /[?&]topic=([^&]+)/.exec(window.location.search);
+  var preset = match && decodeURIComponent(match[1]);
+  if (preset && TYPES.hasOwnProperty(preset)) {
+    typeSelect.value = preset;
+    showHint();
+  }
 
   message.addEventListener("input", function () {
     error.hidden = true;
