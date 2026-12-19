@@ -116,26 +116,54 @@ document.addEventListener("DOMContentLoaded", function () {
     error.hidden = true;
   });
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
+  // Returns the email's subject and body, or null after showing an error.
+  function readMessage() {
     var type = TYPES[typeSelect.value];
     var body = message.value.trim();
 
     if (!type) {
       showError("Please choose what your message is about.");
       typeSelect.focus();
-      return;
+      return null;
     }
     if (!body) {
       showError("Please write your message.");
       message.focus();
-      return;
+      return null;
     }
 
+    return {
+      subject: "[" + type.tag + "] " + (type.subject || type.label),
+      body: body
+    };
+  }
+
+  // Send: opens the visitor's default email app.
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var email = readMessage();
+    if (!email) {
+      return;
+    }
     window.location.href =
       "mailto:" + SUPPORT_EMAIL +
-      "?subject=" + encodeURIComponent("[" + type.tag + "] " + (type.subject || type.label)) +
-      "&body=" + encodeURIComponent(body);
+      "?subject=" + encodeURIComponent(email.subject) +
+      "&body=" + encodeURIComponent(email.body);
+  });
+
+  // Send with Gmail: opens a Gmail draft in a new tab, with no setup needed.
+  document.getElementById("send-gmail").addEventListener("click", function () {
+    var email = readMessage();
+    if (!email) {
+      return;
+    }
+    window.open(
+      "https://mail.google.com/mail/?view=cm&fs=1" +
+        "&to=" + encodeURIComponent(SUPPORT_EMAIL) +
+        "&su=" + encodeURIComponent(email.subject) +
+        "&body=" + encodeURIComponent(email.body),
+      "_blank",
+      "noopener"
+    );
   });
 });
