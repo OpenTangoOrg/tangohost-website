@@ -388,6 +388,12 @@ a:hover {
   font-size: 0.9rem;
 }
 
+.form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .contact-form .btn {
   cursor: pointer;
   font-family: inherit;
