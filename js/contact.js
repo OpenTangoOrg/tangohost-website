@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
       label: "Report a problem with the app",
       tag: "APP PROBLEM",
       hint: "Describe what you were doing, what happened, and what you expected to happen. Please include your device, its operating system version, and the app version if you know it.",
-      // Shown instead when the app passed its details in the link.
+      // Shown instead when the app passed its version, platform or OS version.
       hintFromApp: "Describe what you were doing, what happened, and what you expected to happen. We'll add your app version and system details automatically."
     },
     {
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function showHint() {
     var type = TYPES[typeSelect.value];
     if (type) {
-      hint.innerHTML = (appInfo.length && type.hintFromApp) || type.hint;
+      hint.innerHTML = (hasSystemInfo && type.hintFromApp) || type.hint;
       hint.hidden = false;
     } else {
       hint.hidden = true;
@@ -107,14 +107,24 @@ document.addEventListener("DOMContentLoaded", function () {
   typeSelect.addEventListener("change", showHint);
 
   // Link parameters, all optional:
-  //   topic       opens with that topic chosen, e.g. contact.html?topic=host.
-  //               Without one, the private beta topic is chosen.
-  //   appVersion  the Connectango app version, e.g. 1.4.2
-  //   platform    the device platform, e.g. iOS or Android
-  //   osVersion   the operating system version, e.g. 18.1
-  // The app passes appVersion, platform and osVersion when a member contacts us from
-  // the app; they're added at the end of the email.
+  //   topic             opens with that topic chosen, e.g. contact.html?topic=host.
+  //                     Without one, the private beta topic is chosen.
+  //   userId            the member's Connectango user ID
+  //   memberId          the user ID of the member being reported
+  //   appVersion        the Connectango app version, e.g. 1.4.2
+  //   platform          iOS, Android or Web
+  //   osVersion         the operating system version, e.g. 18.1
+  // The app passes these when a member contacts us from the app; all but
+  // topic are added at the end of the email, in this order.
   var params = new URLSearchParams(window.location.search);
+
+  var DETAILS = [
+    { param: "userId", label: "User ID" },
+    { param: "memberId", label: "Member ID" },
+    { param: "appVersion", label: "App version", system: true },
+    { param: "platform", label: "Platform", system: true },
+    { param: "osVersion", label: "OS version", system: true }
+  ];
 
   // Keep only short, plain values so a link can't put arbitrary text in the email.
   function cleanParam(name) {
@@ -123,18 +133,16 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   var appInfo = [];
-  var appVersion = cleanParam("appVersion");
-  var platform = cleanParam("platform");
-  var osVersion = cleanParam("osVersion");
-  if (appVersion) {
-    appInfo.push("App version: " + appVersion);
-  }
-  if (platform) {
-    appInfo.push("Platform: " + platform);
-  }
-  if (osVersion) {
-    appInfo.push("OS version: " + osVersion);
-  }
+  var hasSystemInfo = false;
+  DETAILS.forEach(function (detail) {
+    var value = cleanParam(detail.param);
+    if (value) {
+      appInfo.push(detail.label + ": " + value);
+      if (detail.system) {
+        hasSystemInfo = true;
+      }
+    }
+  });
 
   if (appInfo.length) {
     var note = document.getElementById("app-info");
