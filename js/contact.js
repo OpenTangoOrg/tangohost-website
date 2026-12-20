@@ -32,7 +32,9 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "app-problem",
       label: "Report a problem with the app",
       tag: "APP PROBLEM",
-      hint: "Describe what you were doing, what happened, and what you expected to happen. Please include your device, its operating system version, and the app version if you know it."
+      hint: "Describe what you were doing, what happened, and what you expected to happen. Please include your device, its operating system version, and the app version if you know it.",
+      // Shown instead when the app passed its details in the link.
+      hintFromApp: "Describe what you were doing, what happened, and what you expected to happen. We'll add your app version and system details automatically."
     },
     {
       id: "feedback",
@@ -94,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function showHint() {
     var type = TYPES[typeSelect.value];
     if (type) {
-      hint.innerHTML = type.hint;
+      hint.innerHTML = (appInfo.length && type.hintFromApp) || type.hint;
       hint.hidden = false;
     } else {
       hint.hidden = true;
@@ -104,11 +106,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
   typeSelect.addEventListener("change", showHint);
 
-  // A link such as contact.html?topic=host opens with that topic chosen.
-  // Without one, the private beta topic is chosen.
+  // Link parameters, all optional:
+  //   topic       opens with that topic chosen, e.g. contact.html?topic=host.
+  //               Without one, the private beta topic is chosen.
+  //   appVersion  the Connectango app version, e.g. 1.4.2
+  //   platform    the device platform, e.g. iOS or Android
+  //   osVersion   the operating system version, e.g. 18.1
+  // The app passes appVersion, platform and osVersion when a member contacts us from
+  // the app; they're added at the end of the email.
+  var params = new URLSearchParams(window.location.search);
+
+  // Keep only short, plain values so a link can't put arbitrary text in the email.
+  function cleanParam(name) {
+    var value = (params.get(name) || "").trim();
+    return /^[\w .()+\-]{1,40}$/.test(value) ? value : "";
+  }
+
+  var appInfo = [];
+  var appVersion = cleanParam("appVersion");
+  var platform = cleanParam("platform");
+  var osVersion = cleanParam("osVersion");
+  if (appVersion) {
+    appInfo.push("App version: " + appVersion);
+  }
+  if (platform) {
+    appInfo.push("Platform: " + platform);
+  }
+  if (osVersion) {
+    appInfo.push("OS version: " + osVersion);
+  }
+
+  if (appInfo.length) {
+    var note = document.getElementById("app-info");
+    note.textContent = "We'll add these details to your message: " + appInfo.join(", ") + ".";
+    note.hidden = false;
+  }
+
   var DEFAULT_TOPIC = "beta";
-  var match = /[?&]topic=([^&]+)/.exec(window.location.search);
-  var preset = match && decodeURIComponent(match[1]);
+  var preset = params.get("topic");
   typeSelect.value = TYPES.hasOwnProperty(preset) ? preset : DEFAULT_TOPIC;
   showHint();
 
@@ -130,6 +165,10 @@ document.addEventListener("DOMContentLoaded", function () {
       showError("Please write your message.");
       message.focus();
       return null;
+    }
+
+    if (appInfo.length) {
+      body += "\n\n---\n" + appInfo.join("\n");
     }
 
     return {

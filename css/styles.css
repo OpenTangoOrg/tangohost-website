@@ -378,6 +378,11 @@ a:hover {
   color: var(--text);
 }
 
+.content .form-app-info {
+  font-size: 0.85rem;
+  margin: 6px 0 0;
+}
+
 .form-error {
   color: var(--accent);
   font-weight: 600;
