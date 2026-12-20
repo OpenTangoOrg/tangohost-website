@@ -151,19 +151,69 @@ document.addEventListener("DOMContentLoaded", function () {
       "&body=" + encodeURIComponent(email.body);
   });
 
-  // Send with Gmail: opens a Gmail draft in a new tab, with no setup needed.
+  // Send with Gmail: opens a Gmail draft with no setup needed. On a phone it
+  // opens the Gmail app, where the visitor is already signed in; on a
+  // computer, or if the app isn't installed, it opens Gmail in the browser.
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) ||
+    (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPadOS
+  var isAndroid = /Android/.test(ua);
+
+  function gmailWebUrl(email) {
+    return "https://mail.google.com/mail/?view=cm&fs=1" +
+      "&to=" + encodeURIComponent(SUPPORT_EMAIL) +
+      "&su=" + encodeURIComponent(email.subject) +
+      "&body=" + encodeURIComponent(email.body);
+  }
+
+  // iOS: try the Gmail app's own link. If the app isn't installed, the page
+  // stays visible, so after a moment open Gmail in the browser instead.
+  function openGmailAppIOS(email) {
+    var timer = setTimeout(function () {
+      cleanUp();
+      window.location.href = gmailWebUrl(email);
+    }, 1500);
+
+    function leftPage() {
+      if (document.visibilityState === "hidden") {
+        cleanUp();
+      }
+    }
+    function cleanUp() {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", leftPage);
+      window.removeEventListener("pagehide", cleanUp);
+    }
+    document.addEventListener("visibilitychange", leftPage);
+    window.addEventListener("pagehide", cleanUp);
+
+    window.location.href = "googlegmail:///co" +
+      "?to=" + encodeURIComponent(SUPPORT_EMAIL) +
+      "&subject=" + encodeURIComponent(email.subject) +
+      "&body=" + encodeURIComponent(email.body);
+  }
+
+  // Android: ask Chrome to open the email in the Gmail app, falling back to
+  // Gmail in the browser if the app isn't installed.
+  function openGmailAppAndroid(email) {
+    window.location.href = "intent:" + SUPPORT_EMAIL +
+      "?subject=" + encodeURIComponent(email.subject) +
+      "&body=" + encodeURIComponent(email.body) +
+      "#Intent;scheme=mailto;package=com.google.android.gm;" +
+      "S.browser_fallback_url=" + encodeURIComponent(gmailWebUrl(email)) + ";end";
+  }
+
   document.getElementById("send-gmail").addEventListener("click", function () {
     var email = readMessage();
     if (!email) {
       return;
     }
-    window.open(
-      "https://mail.google.com/mail/?view=cm&fs=1" +
-        "&to=" + encodeURIComponent(SUPPORT_EMAIL) +
-        "&su=" + encodeURIComponent(email.subject) +
-        "&body=" + encodeURIComponent(email.body),
-      "_blank",
-      "noopener"
-    );
+    if (isIOS) {
+      openGmailAppIOS(email);
+    } else if (isAndroid) {
+      openGmailAppAndroid(email);
+    } else {
+      window.open(gmailWebUrl(email), "_blank", "noopener");
+    }
   });
 });
