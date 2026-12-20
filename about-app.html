@@ -188,41 +188,6 @@
       padding-top: 34px;
     }
 
-    /* ---------- What you can do: 3 × 2 card grid ---------- */
-
-    .about-do-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      margin: 32px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .about-do-card {
-      background: #fff;
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 8px rgba(0, 0, 0, 0.03);
-    }
-
-    .about-do-card h3 {
-      font-family: 'Fraunces', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-      margin: 0;
-    }
-
-    .about-do-card p {
-      font-size: 16px;
-      color: var(--text-muted);
-      margin: 8px 0 0;
-      line-height: 1.55;
-      text-wrap: pretty;
-    }
-
     /* ---------- Who is Connectango for: 2 × 2 grid with icons ---------- */
 
     .about-for-intro {
@@ -332,10 +297,6 @@
         --about-band-y: 80px;
       }
 
-      .about-do-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
       .about-split,
       .about-dark-layout {
         gap: 40px;
@@ -368,15 +329,6 @@
 
       .about-pitch {
         margin-top: 24px;
-      }
-
-      .about-do-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .about-do-card {
-        padding: 22px 22px 24px;
       }
 
       .about-for-grid {
@@ -462,38 +414,6 @@
       </div>
     </section>
 
-    <section class="about-band" aria-labelledby="do-heading">
-      <div class="about-band-inner">
-        <h2 class="about-section-heading" id="do-heading">What you can do</h2>
-        <ul class="about-do-grid">
-          <li class="about-do-card">
-            <h3>Share an airport ride</h3>
-            <p>Arriving around the same time as other dancers? Find someone to share a taxi or Uber.</p>
-          </li>
-          <li class="about-do-card">
-            <h3>Share a room</h3>
-            <p>Looking for a roommate for a festival? Find someone to split a hotel room or Airbnb with.</p>
-          </li>
-          <li class="about-do-card">
-            <h3>Host or find a host</h3>
-            <p>Have a spare room? Offer hospitality to a visiting dancer. Traveling somewhere new? Connect with local dancers who are open to hosting.</p>
-          </li>
-          <li class="about-do-card">
-            <h3>Share a car ride</h3>
-            <p>Driving to an event or renting a car? Offer your empty seats, or find someone heading in the same direction.</p>
-          </li>
-          <li class="about-do-card">
-            <h3>Find an event shuttle</h3>
-            <p>Event organizers can share shuttle options so dancers can find transportation more easily.</p>
-          </li>
-          <li class="about-do-card">
-            <h3>Find a registration partner</h3>
-            <p>Attending an event that requires couples registration? Connect with someone looking for a partner.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
     <section class="about-band about-band--alt" aria-labelledby="for-heading">
       <div class="about-band-inner">
         <h2 class="about-section-heading" id="for-heading">Who is Connectango for?</h2>
@@ -502,7 +422,7 @@
           <li class="about-for-card">
             <div class="about-for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/><path d="M9 7v12"/><path d="M15 7v12"/><circle cx="7.5" cy="21" r="1"/><circle cx="16.5" cy="21" r="1"/></svg></div>
             <h3>Traveling dancers</h3>
-            <p>Heading to a tango festival, marathon or encuentro? Find roommates, share airport rides, carpool or stay with a local dancer. Spend less on travel and more time dancing.</p>
+            <p>Heading to a tango festival, marathon or encuentro? Find roommates, share airport rides, carpool, stay with a local dancer, or find a partner for couples registration. Spend less on travel and more time dancing.</p>
           </li>
           <li class="about-for-card">
             <div class="about-for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></div>
@@ -517,7 +437,7 @@
           <li class="about-for-card">
             <div class="about-for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M12 18.5l-2.6-2.5a1.6 1.6 0 0 1 2.6-1.9 1.6 1.6 0 0 1 2.6 1.9z"/></svg></div>
             <h3>Event organizers</h3>
-            <p>Make your event more accessible and affordable without the extra administrative work. Give your attendees a dedicated platform to coordinate accommodation and transportation among themselves.</p>
+            <p>Make your event more accessible and affordable without the extra administrative work. Give your attendees a dedicated platform to coordinate accommodation and transportation among themselves, and share your shuttle options in one place.</p>
           </li>
         </ul>
       </div>
