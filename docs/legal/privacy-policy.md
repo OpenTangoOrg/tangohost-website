@@ -1,6 +1,6 @@
 # Connectango Privacy Policy
 
-**Last updated: November 22, 2026**
+**Last updated: December 28, 2026**
 
 ## 1. Introduction
 
@@ -55,6 +55,7 @@ We use your information to:
 - Send essential notifications about your account and activities, including one email after each event when reviews open
 - Show, on members' profiles, how many rides and rooms they have shared and how many members recommend them
 - Keep the community safe, including by looking into "Rather not" reviews and no longer suggesting that two members share after one of them answered "Rather not"
+- Check new accounts: a small group of trusted community members looks at each new account to confirm the person is part of the tango community (see "New accounts" below)
 - Maintain the security and reliability of the platform
 - Improve the user experience
 
@@ -79,6 +80,8 @@ Information is shared to facilitate connections and coordination.
 
 **Reviews.** Your profile shows how many rides and rooms you have shared through Connectango, and, once at least three members have said they would share with you again, how many did. It never shows who reviewed you. "Rather not" answers and their private notes are seen only by the Connectango team; the person concerned is never told, and they are never shown on any profile. After a "Rather not" from either of you, Connectango no longer suggests that you share a ride or room with each other.
 
+**New accounts.** When you join, your name, email address, how you were invited (the event, or the member whose personal link you used) and your Facebook and Instagram profile links, if you add them, are shared with a small group of trusted community members chosen by the Connectango team, so they can recognize you and vouch for you. They see this in a private channel of our team's Slack workspace. Your WhatsApp number is never shared there. Slack keeps these messages for no longer than one year. Who vouched for you, and any note, are stored in Connectango and seen only by the Connectango team.
+
 **We encourage you not to share sensitive personal information, such as your exact home address, until you feel comfortable with the person you are communicating with.**
 
 ## 5. Information Shared With Event Organizers
@@ -95,6 +98,7 @@ Connectango uses third-party services to operate the platform, which may include
 - **Mapbox**, for place search, maps and travel times, and for finding the area of a host's zip code (what you type in these fields is sent to Mapbox)
 - **Resend**, for transactional emails such as account verification and review reminders
 - **Cloudflare Turnstile**, for protection against automated abuse
+- **Slack**, used by the Connectango team to check new accounts and to receive security alerts
 
 These services may process limited personal or technical information as necessary to provide their functionality, subject to their respective privacy practices.
 

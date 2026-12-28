@@ -1,6 +1,6 @@
 # Connectango Terms of Use
 
-**Last updated: November 12, 2026**
+**Last updated: December 28, 2026**
 
 ## 1. Welcome to Connectango
 
@@ -8,7 +8,7 @@ Welcome to Connectango!
 
 Connectango is a community platform that helps Argentine tango dancers connect, coordinate travel, share rides, and arrange accommodations around tango events and activities.
 
-By creating an account or using Connectango, you agree to these Terms of Use and our Privacy Policy.
+By creating an account or using Connectango, you agree to these Terms of Use and our [Privacy Policy].
 
 If you do not agree with these terms, please do not use the platform.
 
@@ -105,9 +105,11 @@ You acknowledge that Connectango does not conduct background checks, independent
 
 Community trust designations, invitations, and event verification badges do not constitute safety certifications or guarantees.
 
+Vouched members have been recognized by a trusted member of the tango community. Vouching establishes a community connection but does not constitute a background check or a guarantee of personal safety.
+
 You are responsible for evaluating the risks and suitability of each arrangement and exercising your own judgment.
 
-We encourage you to review our [Personal Safety] guidelines before participating in arrangements.
+We encourage you to review our [Personal Safety](https://connectango.org/personal-safety.html) guidelines before participating in arrangements.
 
 Nothing in this section waives rights or protections that cannot lawfully be waived.
 
@@ -150,7 +152,7 @@ You are responsible for the information you provide through Connectango, includi
 
 You agree not to submit misleading, unlawful, abusive, or inappropriate content.
 
-You retain ownership of your content but grant Connectango permission to store, display, and share it as necessary to operate the platform, consistent with our Privacy Policy.
+You retain ownership of your content but grant Connectango permission to store, display, and share it as necessary to operate the platform, consistent with our [Privacy Policy].
 
 We may remove content that violates these Terms of Use or creates safety concerns.
 
