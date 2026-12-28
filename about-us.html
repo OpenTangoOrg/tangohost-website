@@ -7,6 +7,184 @@
   <meta name="description" content="Connectango comes from a team of longtime Argentine tango dancers making travel easier and more affordable, and giving back to a community that has given us a great deal." />
   <link rel="canonical" href="https://connectango.org/about-us.html" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /*
+      Same visual design as the Product page (about-app.html): warm cream /
+      terracotta / Fraunces + Work Sans. The tokens are scoped to this page
+      rather than set in css/styles.css, so the rest of the site is unchanged.
+    */
+    :root {
+      --bg: oklch(97% 0.015 65);
+      --bg-alt: #fff;
+      --text: oklch(20% 0.02 75);
+      --text-muted: oklch(42% 0.02 75);
+      --accent: #ED6558;
+      --accent-hover: oklch(52% 0.16 30);
+      --border: oklch(90% 0.015 75);
+
+      --about-max: 1040px;
+      --about-gutter: 40px;
+      --about-band-y: 96px;
+      --about-measure: 64ch;
+    }
+
+    body {
+      font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* ---------- Hero ---------- */
+
+    .about-hero {
+      padding: 112px var(--about-gutter) var(--about-band-y);
+      text-align: center;
+    }
+
+    .about-eyebrow {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .about-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(40px, 5vw + 12px, 64px);
+      font-weight: 700;
+      color: var(--text);
+      margin: 18px 0 0;
+      letter-spacing: -0.015em;
+      line-height: 1.06;
+      text-wrap: balance;
+    }
+
+    .about-pitch {
+      font-size: clamp(17px, 0.4vw + 15px, 19px);
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: var(--about-measure);
+      margin: 32px auto 0;
+      text-wrap: pretty;
+    }
+
+    /* ---------- Bands ---------- */
+
+    .about-band {
+      padding: var(--about-band-y) var(--about-gutter);
+    }
+
+    .about-band--alt {
+      background: var(--bg-alt);
+    }
+
+    .about-band-inner {
+      max-width: var(--about-max);
+      margin: 0 auto;
+    }
+
+    .about-section-heading {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(28px, 2.2vw + 14px, 36px);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin: 0;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    /* ---------- Our values: 3 x 2 grid with icons ---------- */
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin: 40px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .value-card {
+      background: var(--bg);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .value-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: oklch(94% 0.04 40);
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .value-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .value-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .value-card p {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin: 8px 0 0;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    /* ---------- Tablet ---------- */
+
+    @media (max-width: 960px) {
+      :root {
+        --about-band-y: 80px;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* ---------- Phone ---------- */
+
+    @media (max-width: 640px) {
+      :root {
+        --about-gutter: 20px;
+        --about-band-y: 60px;
+      }
+
+      .about-hero {
+        padding-top: 64px;
+      }
+
+      .about-pitch {
+        margin-top: 24px;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .value-card {
+        padding: 22px 22px 24px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -23,18 +201,47 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap">
-        <span class="eyebrow">About us</span>
-        <h1>Built by dancers, for dancers.</h1>
-        <p class="lead">
-          Connectango comes from a team of longtime Argentine tango dancers
-          who think more people should get to experience traveling for
-          tango. We pair years of event-organizing experience with
-          software engineering to make travel easier, more affordable, and more social,
-          while giving back to a community that has given us a great deal. As a not-for-profit 
-          project, our goal is to keep Connectango free for the tango community.
-        </p>
+    <section class="about-hero">
+      <div class="about-eyebrow">About us</div>
+      <h1>Built by dancers, for dancers.</h1>
+      <p class="about-pitch">Connectango comes from a team of longtime Argentine tango dancers who think more people should get to experience traveling for tango. We pair years of event-organizing experience with software engineering to make travel easier, more affordable, and more social, while giving back to a community that has given us a great deal. As a not-for-profit project, our goal is to keep Connectango free for the tango community.</p>
+    </section>
+
+    <section class="about-band about-band--alt" aria-labelledby="values-heading">
+      <div class="about-band-inner">
+        <h2 class="about-section-heading" id="values-heading">Our values</h2>
+        <ul class="values-grid">
+          <li class="value-card">
+            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a4 4 0 0 1 4 4v2"/></svg></div>
+            <h3>Community and connection</h3>
+            <p>Connectango is built by dancers, for dancers. We believe in the power of human connection, shared experiences, and friendships that extend beyond the dance floor.</p>
+          </li>
+          <li class="value-card">
+            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10z"/></svg></div>
+            <h3>Help each other</h3>
+            <p>We believe in a culture of mutual support. Connectango gives dancers who want to give back to the community a simple way to help one another, whether by offering a ride, offering a spare room, or passing along local knowledge. Everyone can contribute in their own way, according to their availability and comfort. Helping others should always be a personal choice, never an obligation.</p>
+          </li>
+          <li class="value-card">
+            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></div>
+            <h3>Accessibility</h3>
+            <p>We want more people to have the opportunity to travel, dance, and connect, regardless of their financial means. By sharing resources and reducing travel costs, we can make these experiences more accessible. In that same spirit, we are committed to keeping Connectango free to use and sustainable over the long term.</p>
+          </li>
+          <li class="value-card">
+            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+            <h3>Exploration</h3>
+            <p>We celebrate the joy of discovering new places, meeting new people, experiencing different cultures, and opening ourselves to new perspectives. Tango gives us a beautiful opportunity to explore the world through a shared passion.</p>
+          </li>
+          <li class="value-card">
+            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></div>
+            <h3>Trust</h3>
+            <p>We believe that trust is at the heart of a thriving community. We design Connectango to help members get to know one another through shared connections, peer vouching, and community reviews, so they can make informed decisions about who to connect with. While trust cannot be guaranteed, we can create an environment of transparency and accountability that helps it grow.</p>
+          </li>
+          <li class="value-card">
+            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Safety and privacy</h3>
+            <p>We want every member to feel safe and in control. We protect personal information, let members choose what they share and with whom, and never require anyone to accept an arrangement that doesn't feel right. You stay in charge of your interactions, every step of the way.</p>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
