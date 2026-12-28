@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How hosting works — Connectango</title>
+  <meta name="description" content="When a festival or marathon brings tango dancers to your area, offer them a place to stay. Here's how hosting works in the Connectango app, step by step." />
+  <link rel="canonical" href="https://connectango.org/how-hosting-works.html" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /*
+      Same visual design as the Product and About Us pages: warm cream /
+      terracotta / Fraunces + Work Sans. The tokens are scoped to this page
+      rather than set in css/styles.css, so the rest of the site is unchanged.
+      Classes that would clash with css/styles.css (.hero, .eyebrow, .btn)
+      carry an hh- prefix.
+    */
+    :root {
+      /* Shared tokens, so the site header and footer match this page. */
+      --bg: oklch(97% 0.015 65);
+      --bg-alt: #fff;
+      --text: oklch(20% 0.02 75);
+      --text-muted: oklch(42% 0.02 75);
+      --accent: #ED6558;
+      --accent-hover: oklch(52% 0.16 30);
+      --border: oklch(90% 0.015 75);
+
+      /* Page tokens. */
+      --page: var(--bg);
+      --band: #F7ECE4;
+      --card: #FFFDFB;
+      --ink: var(--text);
+      --muted: #7A6E66;
+      --label: #8A7C73;
+      --faint: #EADBD0;
+      --pill: #F2E2D6;
+      --pill-ink: #352A38;
+      --teal: #4A8582;
+      --teal-dark: #3B6E6B;
+      --teal-ink: #FFFFFF;
+      --teal-soft: #E3EFEE;
+      --app-ink: #2B2130;
+      --app-muted: #6B5C63;
+      --app-eyebrow: #7E6C73;
+      --app-faint: #9C8B92;
+      --coral: var(--accent);
+      --coral-soft: #FBE3DC;
+      --coral-text: #B4493B;
+      --ok: #4C6E3B;
+      --ok-bg: #E7EFDD;
+      --track: #E3D7CE;
+      --display: 'Fraunces', Georgia, serif;
+    }
+
+    body {
+      font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
+    main button { font-family: inherit; cursor: pointer; }
+    main :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+    /* ---------- Steps ---------- */
+
+    .hh-eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--coral); }
+    .steps-sec { padding: 72px 0; background: var(--band); border-bottom: 1px solid var(--faint); }
+    @media (max-width: 900px) { .steps-sec { padding-top: 48px; } }
+    .sec-head { max-width: 640px; margin-bottom: 44px; }
+    .sec-head h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 3.4vw, 2.4rem); line-height: 1.15; margin: 8px 0 10px; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 17px; }
+    .steps { list-style: none; margin: 0 auto; padding: 0; max-width: 920px; display: flex; flex-direction: column; }
+    .step { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 380px); column-gap: 28px; align-items: start; position: relative; padding-bottom: 40px; }
+    .step:last-child { padding-bottom: 0; }
+    .step::before { content: ""; position: absolute; left: 21px; top: 48px; bottom: 4px; width: 2px; background: var(--faint); border-radius: 2px; }
+    .step:last-child::before { display: none; }
+    .num { width: 44px; height: 44px; border-radius: 50%; background: var(--coral); color: #fff; font-weight: 700; font-size: 17px; display: grid; place-items: center; grid-row: span 2; }
+    .step h3 { margin: 8px 0 6px; font-size: 21px; font-weight: 650; line-height: 1.3; }
+    .step p { margin: 0; color: var(--muted); font-size: 16px; max-width: 46ch; }
+    .step p b { color: var(--ink); font-weight: 600; }
+    .step .txt { grid-column: 2; }
+    .step .preview { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+    @media (max-width: 760px) {
+      .step { grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; }
+      .step .preview { grid-column: 2; grid-row: auto; padding-top: 14px; }
+      .num { grid-row: span 3; }
+    }
+    @media (max-width: 480px) {
+      .step .preview { grid-column: 1 / -1; }
+      .step::before { display: none; }
+    }
+
+    /* ---------- App preview cards ----------
+       Mirrors the app's hosting screens (abrazos-prototype: HostingDashboard.tsx,
+       HostingUi.tsx, hosting-details.tsx, GuestSheet.tsx). */
+
+    .preview { color: var(--app-ink); }
+    .card { background: var(--card); border-radius: 20px; padding: 14px; box-shadow: 0 1px 8px rgba(0,0,0,.04); }
+    .app { display: flex; flex-direction: column; border-radius: 16px; padding: 16px; }
+    .lbl { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--app-eyebrow); margin-bottom: 8px; }
+    .input { border: 1px solid #EAD9CB; border-radius: 10px; padding: 10px 12px; font-size: 14.5px; }
+    .loc { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--ok); }
+    .loc svg { width: 13px; height: 13px; flex: none; }
+    .helper { font-size: 12px; color: var(--app-muted); margin-top: 8px; }
+    .options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .option { font-size: 14px; font-weight: 600; padding: 10px 13px; border-radius: 16px; background: var(--pill); color: var(--pill-ink); }
+    .option.on { background: #9B8270; color: #fff; }
+
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .seg span { display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 99px; padding: 10px; font-weight: 600; font-size: 13.5px; background: var(--pill); color: var(--pill-ink); }
+    .seg span.on { background: var(--coral); color: #fff; }
+    .seg svg { width: 15px; height: 15px; }
+    .toggle { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+    .toggle .t { flex: 1; min-width: 0; }
+    .toggle .t b { display: block; font-size: 16px; font-weight: 700; }
+    .toggle .sub { display: block; font-size: 13px; line-height: 18px; color: var(--app-muted); margin-top: 3px; }
+    .toggle .away { display: block; font-size: 12.5px; line-height: 17px; color: var(--app-faint); margin-top: 6px; }
+    .toggle .away em, .toggle .details { font-style: normal; color: var(--coral); font-weight: 600; }
+    .toggle .details { display: block; font-size: 13px; font-weight: 700; margin-top: 6px; }
+    .sw { width: 50px; height: 30px; border-radius: 99px; border: 0; background: var(--track); position: relative; flex: none; padding: 0; }
+    .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .18s; }
+    .sw[aria-checked="true"] { background: var(--coral); }
+    .sw[aria-checked="true"]::after { transform: translateX(20px); }
+
+    .notif { display: flex; align-items: center; gap: 12px; }
+    .ic { width: 36px; height: 36px; border-radius: 10px; background: var(--coral-soft); color: var(--coral); display: grid; place-items: center; flex: none; }
+    .ic svg { width: 17px; height: 17px; }
+    .notif p { margin: 0; font-size: 14px; line-height: 1.4; }
+    .notif small { display: block; font-size: 12px; color: var(--app-faint); margin-top: 2px; }
+
+    .consider { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 18px; border: 1.5px dotted #EFA08F; background: #FBEDE8; }
+    .sec { margin: 0 2px; }
+    .sec-title { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--app-eyebrow); }
+    .count { font-size: 12px; font-weight: 700; letter-spacing: 0; padding: 1px 8px; border-radius: 99px; background: var(--coral-soft); color: var(--coral-text); }
+    .sec-sub { display: block; font-size: 13px; line-height: 18px; color: var(--app-faint); margin-top: 3px; }
+    .person { display: flex; gap: 12px; align-items: flex-start; }
+    .person.mid { align-items: center; }
+    .person .t { flex: 1; min-width: 0; }
+    .av { position: relative; width: 46px; height: 46px; border-radius: 50%; background: #D9735E; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 16px; flex: none; }
+    .av .fbb { position: absolute; right: -3px; bottom: -3px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--card); background: #1877F2; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; line-height: 1; }
+    .name { display: flex; align-items: center; flex-wrap: wrap; column-gap: 8px; }
+    .name b { font-size: 16px; font-weight: 700; }
+    .fb { font-size: 12.5px; font-weight: 600; color: #1877F2; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+    .tag { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--pill); color: var(--pill-ink); }
+    .tag.ok { background: var(--teal-soft); color: var(--teal-dark); }
+    .cal { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 13.5px; color: var(--app-muted); }
+    .cal { align-items: flex-start; }
+    .cal svg { width: 13px; height: 13px; flex: none; color: var(--app-eyebrow); margin-top: 3px; }
+    .meta { display: block; font-size: 13px; color: var(--app-muted); margin-top: 3px; }
+    .btns { display: flex; gap: 8px; margin-top: 12px; }
+    .hh-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px; border-radius: 99px; border: 1.5px solid transparent; font-size: 14.5px; font-weight: 600; }
+    .hh-btn.no { background: var(--pill); color: var(--pill-ink); }
+    .hh-btn.sure { border-color: var(--teal); color: var(--teal-dark); }
+    .hh-btn.yes { background: var(--teal); color: var(--teal-ink); }
+    .hh-btn.wa { flex: none; background: var(--teal); color: #fff; min-height: 48px; font-size: 15px; }
+    .hh-btn.wa svg { width: 20px; height: 20px; }
+    .hint { display: flex; align-items: center; gap: 6px; margin: 0 4px; font-size: 12px; color: var(--app-faint); }
+    .hint svg { width: 13px; height: 13px; flex: none; }
+    .pill { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--ok-bg); color: var(--ok); flex: none; }
+    .chev { width: 8px; height: 13px; color: var(--app-faint); flex: none; }
+
+    /* ---------- CTA band ---------- */
+
+    .band { margin: 72px auto; }
+    .band .inner { background: var(--coral); color: #fff; border-radius: 28px; padding: 48px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+    .band h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0 0 6px; line-height: 1.15; }
+    .band p { margin: 0; opacity: .92; font-size: 17px; max-width: 48ch; }
+    .band .signup { background: #fff; color: var(--coral); border-radius: 99px; padding: 14px 32px; font-weight: 700; font-size: 16px; }
+    .band .signup:hover { color: var(--accent-hover); }
+    @media (max-width: 640px) { .band .inner { padding: 32px 24px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Connectango</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="about-app.html">Product</a>
+        <a href="about-us.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="steps-sec" id="how" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="sec-head">
+          <span class="hh-eyebrow">How hosting works</span>
+          <h1 id="how-heading">Get started as a host in Connectango</h1>
+          <p>Everything happens in the Connectango app. Here's what to expect.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="num">1</span>
+            <div class="txt">
+              <h3>Fill out your hosting details</h3>
+              <p>Add your zip code, the type of accommodation you offer, how many guests you can take, and the dates you can't host. You can also add a few words about you, your place and your house rules.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="card app">
+                <div class="lbl">Zip code</div>
+                <div class="input">97202</div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Portland, Oregon 97202, United States</div>
+                <div class="helper">Used to send you requests from dancers visiting your area. Never shown to anyone.</div>
+              </div>
+              <div class="card app">
+                <div class="lbl">Accommodation type</div>
+                <div class="options"><span class="option">Couch</span><span class="option on">Private bedroom</span><span class="option">Private bedroom + private bath</span></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <span class="num">2</span>
+            <div class="txt">
+              <h3>Turn hosting on in the app</h3>
+              <p>Open the <b>Local</b> tab and switch hosting on whenever you're ready. You can turn it off again any time.</p>
+            </div>
+            <div class="preview">
+              <div class="seg" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Hosting</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-4l2-5h14l2 5v4h-2"/><path d="M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Rides</span></div>
+              <div class="card toggle">
+                <div class="t">
+                  <b id="hosting-switch-title">Hosting is on</b>
+                  <span class="sub" id="hosting-switch-label">Dancers visiting your area can ask to stay. They only see you if you're open to hosting them.</span>
+                  <span class="away" id="hosting-switch-away" aria-hidden="true">Away for a while? <em>Mark the dates in Hosting details</em> instead.</span>
+                  <span class="details" aria-hidden="true">Hosting details ›</span>
+                </div>
+                <button class="sw" id="hosting-switch" role="switch" aria-checked="true" aria-labelledby="hosting-switch-title"></button>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <span class="num">3</span>
+            <div class="txt">
+              <h3>Start receiving notifications</h3>
+              <p>We'll let you know when someone is looking for a place to stay in your area.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="card notif">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+                <p>Andrew is looking for a place to stay for Portland Tango Festival (Jan 15 – 18)<small>Just now</small></p>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <span class="num">4</span>
+            <div class="txt">
+              <h3>Review their profile</h3>
+              <p>Look at the dancer's profile and see whether you'd be a good fit as their host. If you tap <b>Sure</b>, you appear in their list of hosts, and they can send you a request to stay. Or you can pass, no questions asked.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="consider">
+                <div class="sec">
+                  <div class="sec-title">New travelers to consider <span class="count">1</span></div>
+                  <span class="sec-sub">Would you consider hosting them? If you say Sure, they can send you a request.</span>
+                </div>
+                <div class="card">
+                  <div class="person">
+                    <span class="av">A<span class="fbb">f</span></span>
+                    <div class="t">
+                      <div class="name"><b>Andrew</b><span class="fb">Facebook ↗</span></div>
+                      <div class="tags"><span class="tag ok">✓ Verified</span><span class="tag">8 trips</span></div>
+                      <div class="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Portland Tango Festival · Jan 15 – 18</span></div>
+                    </div>
+                  </div>
+                  <div class="btns"><span class="hh-btn no">Pass</span><span class="hh-btn sure">Sure</span></div>
+                </div>
+                <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.9 8.3 2 12 2 12s4 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>They're never told if you pass.</div>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <span class="num">5</span>
+            <div class="txt">
+              <h3>Manage booking requests</h3>
+              <p>Travelers you've approved can send you a request to stay. Accept or decline each one.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="sec">
+                <div class="sec-title">Requests to stay <span class="count">1</span></div>
+                <span class="sec-sub">From travelers you're open to hosting</span>
+              </div>
+              <div class="card">
+                <div class="person">
+                  <span class="av">A<span class="fbb">f</span></span>
+                  <div class="t">
+                    <div class="name"><b>Andrew</b><span class="fb">Facebook ↗</span></div>
+                    <div class="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Jan 15 – 18 · Portland Tango Festival</span></div>
+                    <span class="meta">3 nights · 1 guest</span>
+                  </div>
+                </div>
+                <div class="btns"><span class="hh-btn no">Decline</span><span class="hh-btn yes">Accept stay</span></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <span class="num">6</span>
+            <div class="txt">
+              <h3>Share WhatsApp contacts</h3>
+              <p>Once the booking is agreed on both sides, we share your WhatsApp contacts so you can sort out the details directly.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="sec">
+                <div class="sec-title">Your guests <span class="count">1</span></div>
+              </div>
+              <div class="card">
+                <div class="person mid">
+                  <span class="av">A<span class="fbb">f</span></span>
+                  <div class="t">
+                    <div class="name"><b>Andrew</b></div>
+                    <div class="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Jan 15 – 18 · Portland Tango Festival</span></div>
+                  </div>
+                  <span class="pill">Confirmed</span>
+                  <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg>
+                </div>
+              </div>
+              <span class="hh-btn wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Message on WhatsApp</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container band" aria-labelledby="cta-heading">
+      <div class="inner">
+        <div>
+          <h2 id="cta-heading">Ready to host?</h2>
+          <p>Join our beta, then fill out your hosting details and turn hosting on.</p>
+        </div>
+        <a class="signup" href="contact.html?topic=beta">Join our beta</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Connectango. All rights reserved.</span>
+      <nav>
+        <a href="terms.html">Terms of Use</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="community-guidelines.html">Community Guidelines</a>
+        <a href="personal-safety.html">Personal Safety</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // The demo switch in step 2: flips between the on and off states.
+    (function () {
+      var sw = document.getElementById("hosting-switch");
+      var title = document.getElementById("hosting-switch-title");
+      var label = document.getElementById("hosting-switch-label");
+      var away = document.getElementById("hosting-switch-away");
+      sw.addEventListener("click", function () {
+        var on = sw.getAttribute("aria-checked") !== "true";
+        sw.setAttribute("aria-checked", on ? "true" : "false");
+        title.textContent = on ? "Hosting is on" : "Hosting is paused";
+        label.textContent = on
+          ? "Dancers visiting your area can ask to stay. They only see you if you're open to hosting them."
+          : "No new requests reach you. Your guests and requests to stay are kept. Turn it back on anytime.";
+        away.hidden = !on;
+      });
+    })();
+  </script>
+</body>
+</html>
