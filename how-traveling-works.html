@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How traveling works — Connectango</title>
+  <meta name="description" content="Heading to a tango festival or marathon? Here's how to find rides, rooms and local hosts with other dancers in the Connectango app, step by step." />
+  <link rel="canonical" href="https://connectango.org/how-traveling-works.html" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /*
+      Same visual design as the Product and About Us pages: warm cream /
+      terracotta / Fraunces + Work Sans. The tokens are scoped to this page
+      rather than set in css/styles.css, so the rest of the site is unchanged.
+      Classes that would clash with css/styles.css (.hero, .eyebrow, .btn)
+      carry an hh- prefix.
+    */
+    :root {
+      /* Shared tokens, so the site header and footer match this page. */
+      --bg: oklch(97% 0.015 65);
+      --bg-alt: #fff;
+      --text: oklch(20% 0.02 75);
+      --text-muted: oklch(42% 0.02 75);
+      --accent: #ED6558;
+      --accent-hover: oklch(52% 0.16 30);
+      --border: oklch(90% 0.015 75);
+
+      /* Page tokens. */
+      --page: var(--bg);
+      --band: #F7ECE4;
+      --card: #FFFDFB;
+      --ink: var(--text);
+      --muted: #7A6E66;
+      --label: #8A7C73;
+      --faint: #EADBD0;
+      --pill: #F2E2D6;
+      --pill-ink: #352A38;
+      --teal: #4A8582;
+      --teal-dark: #3B6E6B;
+      --teal-ink: #FFFFFF;
+      --teal-soft: #E3EFEE;
+      --app-ink: #2B2130;
+      --app-muted: #6B5C63;
+      --app-eyebrow: #7E6C73;
+      --app-faint: #9C8B92;
+      --coral: var(--accent);
+      --coral-soft: #FBE3DC;
+      --coral-text: #B4493B;
+      --ok: #4C6E3B;
+      --ok-bg: #E7EFDD;
+      --track: #E3D7CE;
+      --display: 'Fraunces', Georgia, serif;
+    }
+
+    body {
+      font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
+    main button { font-family: inherit; cursor: pointer; }
+    main :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+    /* ---------- Steps ---------- */
+
+    .hh-eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--coral); }
+    .steps-sec { padding: 72px 0; background: var(--band); border-bottom: 1px solid var(--faint); }
+    @media (max-width: 900px) { .steps-sec { padding-top: 48px; } }
+    .sec-head { max-width: 640px; margin-bottom: 44px; }
+    .sec-head h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 3.4vw, 2.4rem); line-height: 1.15; margin: 8px 0 10px; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 17px; }
+    .steps { list-style: none; margin: 0 auto; padding: 0; max-width: 920px; display: flex; flex-direction: column; }
+    .step { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 380px); column-gap: 28px; align-items: start; position: relative; padding-bottom: 40px; }
+    .step:last-child { padding-bottom: 0; }
+    .step::before { content: ""; position: absolute; left: 21px; top: 48px; bottom: 4px; width: 2px; background: var(--faint); border-radius: 2px; }
+    .step:last-child::before { display: none; }
+    .num { width: 44px; height: 44px; border-radius: 50%; background: var(--coral); color: #fff; font-weight: 700; font-size: 17px; display: grid; place-items: center; grid-row: span 2; }
+    .step h3 { margin: 8px 0 6px; font-size: 21px; font-weight: 650; line-height: 1.3; }
+    .step p { margin: 0; color: var(--muted); font-size: 16px; max-width: 46ch; }
+    .step p b { color: var(--ink); font-weight: 600; }
+    .step .txt { grid-column: 2; }
+    .step .preview { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+    @media (max-width: 760px) {
+      .step { grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; }
+      .step .preview { grid-column: 2; grid-row: auto; padding-top: 14px; }
+      .num { grid-row: span 3; }
+    }
+    @media (max-width: 480px) {
+      .step .preview { grid-column: 1 / -1; }
+      .step::before { display: none; }
+    }
+
+    /* ---------- App preview cards ----------
+       Mirrors the app's hosting screens (abrazos-prototype: invite/[token].tsx,
+       RideSearchSheet.tsx, trip/[tripId]/index.tsx, ContactsCard.tsx, find-host/[tripId].tsx,
+       HostCard.tsx). */
+
+    .preview { color: var(--app-ink); }
+    .card { background: var(--card); border-radius: 20px; padding: 14px; box-shadow: 0 1px 8px rgba(0,0,0,.04); }
+    .app { display: flex; flex-direction: column; border-radius: 16px; padding: 16px; }
+    .lbl { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--app-eyebrow); margin-bottom: 8px; }
+    .input { border: 1px solid #EAD9CB; border-radius: 10px; padding: 10px 12px; font-size: 14.5px; }
+    .loc { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--ok); }
+    .loc svg { width: 13px; height: 13px; flex: none; }
+    .helper { font-size: 12px; color: var(--app-muted); margin-top: 8px; }
+    .options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .option { font-size: 14px; font-weight: 600; padding: 10px 13px; border-radius: 16px; background: var(--pill); color: var(--pill-ink); }
+    .option.on { background: #9B8270; color: #fff; }
+
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .seg span { display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 99px; padding: 10px; font-weight: 600; font-size: 13.5px; background: var(--pill); color: var(--pill-ink); }
+    .seg span.on { background: var(--coral); color: #fff; }
+    .seg svg { width: 15px; height: 15px; }
+    .toggle { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+    .toggle .t { flex: 1; min-width: 0; }
+    .toggle .t b { display: block; font-size: 16px; font-weight: 700; }
+    .toggle .sub { display: block; font-size: 13px; line-height: 18px; color: var(--app-muted); margin-top: 3px; }
+    .toggle .away { display: block; font-size: 12.5px; line-height: 17px; color: var(--app-faint); margin-top: 6px; }
+    .toggle .away em, .toggle .details { font-style: normal; color: var(--coral); font-weight: 600; }
+    .toggle .details { display: block; font-size: 13px; font-weight: 700; margin-top: 6px; }
+    .sw { width: 50px; height: 30px; border-radius: 99px; border: 0; background: var(--track); position: relative; flex: none; padding: 0; }
+    .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .18s; }
+    .sw[aria-checked="true"] { background: var(--coral); }
+    .sw[aria-checked="true"]::after { transform: translateX(20px); }
+
+    .notif { display: flex; align-items: center; gap: 12px; }
+    .ic { width: 36px; height: 36px; border-radius: 10px; background: var(--coral-soft); color: var(--coral); display: grid; place-items: center; flex: none; }
+    .ic svg { width: 17px; height: 17px; }
+    .notif p { margin: 0; font-size: 14px; line-height: 1.4; }
+    .notif small { display: block; font-size: 12px; color: var(--app-faint); margin-top: 2px; }
+
+    .consider { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 18px; border: 1.5px dotted #EFA08F; background: #FBEDE8; }
+    .sec { margin: 0 2px; }
+    .sec-title { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--app-eyebrow); }
+    .count { font-size: 12px; font-weight: 700; letter-spacing: 0; padding: 1px 8px; border-radius: 99px; background: var(--coral-soft); color: var(--coral-text); }
+    .sec-sub { display: block; font-size: 13px; line-height: 18px; color: var(--app-faint); margin-top: 3px; }
+    .person { display: flex; gap: 12px; align-items: flex-start; }
+    .person.mid { align-items: center; }
+    .person .t { flex: 1; min-width: 0; }
+    .av { position: relative; width: 46px; height: 46px; border-radius: 50%; background: #D9735E; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 16px; flex: none; }
+    .av .fbb { position: absolute; right: -3px; bottom: -3px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--card); background: #1877F2; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; line-height: 1; }
+    .name { display: flex; align-items: center; flex-wrap: wrap; column-gap: 8px; }
+    .name b { font-size: 16px; font-weight: 700; }
+    .fb { font-size: 12.5px; font-weight: 600; color: #1877F2; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+    .tag { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--pill); color: var(--pill-ink); }
+    .tag.ok { background: var(--teal-soft); color: var(--teal-dark); }
+    .cal { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 13.5px; color: var(--app-muted); }
+    .cal { align-items: flex-start; }
+    .cal svg { width: 13px; height: 13px; flex: none; color: var(--app-eyebrow); margin-top: 3px; }
+    .meta { display: block; font-size: 13px; color: var(--app-muted); margin-top: 3px; }
+    .btns { display: flex; gap: 8px; margin-top: 12px; }
+    .hh-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px; border-radius: 99px; border: 1.5px solid transparent; font-size: 14.5px; font-weight: 600; }
+    .hh-btn.no { background: var(--pill); color: var(--pill-ink); }
+    .hh-btn.sure { border-color: var(--teal); color: var(--teal-dark); }
+    .hh-btn.yes { background: var(--teal); color: var(--teal-ink); }
+    .hh-btn.wa { flex: none; background: var(--teal); color: #fff; min-height: 48px; font-size: 15px; }
+    .hh-btn.wa svg { width: 20px; height: 20px; }
+    .hint { display: flex; align-items: center; gap: 6px; margin: 0 4px; font-size: 12px; color: var(--app-faint); }
+    .hint svg { width: 13px; height: 13px; flex: none; }
+    .pill { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--ok-bg); color: var(--ok); flex: none; }
+    .chev { width: 8px; height: 13px; color: var(--app-faint); flex: none; }
+
+    /* Travel previews */
+    .invite { padding: 0; overflow: hidden; }
+    .invite .cover { height: 88px; background: linear-gradient(135deg, #F0876A, #B84F30); }
+    .invite .body { padding: 16px; }
+    .invite .when { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #6E6259; }
+    .invite h4 { margin: 6px 0 0; font-family: Georgia, serif; font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+    .invite p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--app-muted); }
+    .big-btn { display: flex; align-items: center; justify-content: center; margin-top: 14px; min-height: 46px; border-radius: 15px; background: var(--coral); color: #fff; font-size: 15px; font-weight: 700; }
+    .sheet-title { font-size: 15.5px; font-weight: 700; margin-bottom: 10px; }
+    .route { border: 1px solid #EAD9CB; border-radius: 14px; }
+    .route div { display: flex; align-items: center; gap: 10px; padding: 11px 13px; font-size: 14px; }
+    .route div + div { border-top: 1px solid #F2E7DE; }
+    .dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #9B8270; }
+    .dot.to { border-radius: 2px; background: #2F7F8C; }
+    .when-row { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 8px; margin-top: 10px; }
+    .when-row span { border: 1px solid #EAD9CB; border-radius: 10px; padding: 9px 10px; font-size: 13.5px; white-space: nowrap; }
+    .matching { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; border: 1px solid #F0E4DA; border-radius: 12px; padding: 10px 13px; }
+    .matching b { display: block; font-size: 13.5px; font-weight: 600; }
+    .matching small { display: block; font-size: 12px; color: var(--app-faint); }
+    .matching .chev { transform: rotate(90deg); }
+    .results { padding: 16px; }
+    .results .lbl { margin: 0; font-size: 12px; letter-spacing: .04em; }
+    .results .lbl + .result { margin-top: 6px; }
+    .results .result + .lbl { margin-top: 16px; }
+    .result { display: flex; gap: 12px; align-items: flex-start; padding-top: 12px; border-top: 1px solid #F2E7DE; }
+    .result .av { width: 42px; height: 42px; font-size: 14px; }
+    .result .av.sq { border-radius: 12px; background: #2E7D7A; }
+    .result .av.c2 { background: #5B8FD6; }
+    .result .t { flex: 1; min-width: 0; }
+    .result b { display: block; font-size: 14.5px; font-weight: 700; }
+    .result .r { display: block; font-size: 12.5px; color: #4A3F45; margin-top: 1px; }
+    .result .m { display: block; font-size: 12.5px; color: var(--app-faint); margin-top: 2px; }
+    .result .s { display: block; font-size: 12.5px; font-weight: 600; color: #9B8270; margin-top: 1px; }
+    .cta { display: inline-block; margin-top: 10px; border-radius: 99px; padding: 8px 15px; background: var(--coral); color: #fff; font-size: 13px; font-weight: 700; }
+    .none b { display: block; font-size: 14px; font-weight: 700; }
+    .none p { margin: 4px 0 0; font-size: 13px; line-height: 18.5px; color: var(--app-muted); }
+    .none .acts { display: flex; gap: 8px; margin-top: 13px; }
+    .none .acts span { border-radius: 99px; padding: 10px 15px; font-size: 13.5px; font-weight: 700; background: var(--pill); color: var(--pill-ink); }
+    .none .acts span.go { background: var(--coral); color: #fff; }
+    .contacts .lbl { margin: 0; padding-bottom: 10px; border-bottom: 1px solid #EEE2D8; }
+    .contacts .who { display: flex; align-items: center; gap: 10px; padding-top: 12px; }
+    .contacts .who .av { width: 32px; height: 32px; font-size: 12px; }
+    .contacts .who b { font-size: 14.5px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .links span { display: inline-flex; align-items: center; gap: 7px; border-radius: 99px; padding: 7px 13px; background: var(--pill); font-size: 13px; font-weight: 700; }
+    .links svg { width: 15px; height: 15px; }
+    .sharing { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; border-radius: 99px; padding: 6px 12px; background: var(--ok-bg); color: var(--ok); font-size: 12.5px; font-weight: 600; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tabs span { text-align: center; border-radius: 99px; padding: 11px; background: var(--pill); color: var(--pill-ink); font-size: 14.5px; font-weight: 700; }
+    .tabs span.on { background: var(--coral); color: #fff; }
+    .group { margin: 6px 2px 0; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--app-eyebrow); }
+    .opt { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid #EEE2D8; border-radius: 14px; padding: 12px; }
+    .opt .oi { width: 34px; height: 34px; border-radius: 50%; background: var(--pill); display: grid; place-items: center; flex: none; }
+    .opt .oi svg { width: 17px; height: 17px; }
+    .opt .t { flex: 1; min-width: 0; }
+    .opt b { display: block; font-size: 15px; font-weight: 600; }
+    .opt small { display: block; font-size: 12.5px; line-height: 17px; color: var(--app-muted); margin-top: 2px; }
+    .ask { display: flex; justify-content: center; margin-top: 12px; border-radius: 99px; padding: 11px; background: var(--teal); color: #fff; font-size: 14.5px; font-weight: 600; }
+    .av.c4 { background: #8C8278; }
+
+    /* ---------- CTA band ---------- */
+
+    .band { margin: 72px auto; }
+    .band .inner { background: var(--coral); color: #fff; border-radius: 28px; padding: 48px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+    .band h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0 0 6px; line-height: 1.15; }
+    .band p { margin: 0; opacity: .92; font-size: 17px; max-width: 48ch; }
+    .band .signup { background: #fff; color: var(--coral); border-radius: 99px; padding: 14px 32px; font-weight: 700; font-size: 16px; }
+    .band .signup:hover { color: var(--accent-hover); }
+    @media (max-width: 640px) { .band .inner { padding: 32px 24px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Connectango</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="about-app.html">Product</a>
+        <a href="about-us.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="steps-sec" id="how" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="sec-head">
+          <span class="hh-eyebrow">Traveling</span>
+          <h1 id="how-heading">How traveling works</h1>
+          <p>Everything happens in the Connectango app. Here's what to expect.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="num">1</span>
+            <div class="txt">
+              <h3>Join an event</h3>
+              <p>Open the invitation link or scan the QR code from the festival or marathon you're going to.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="card invite">
+                <div class="cover"></div>
+                <div class="body">
+                  <div class="when">Jan 15 – 18, 2027 · Portland, Oregon</div>
+                  <h4>Join Connectango for Portland Tango Festival</h4>
+                  <p>Join this event to find rides and rooms with other dancers going to it.</p>
+                  <div class="big-btn">Join event</div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">2</span>
+            <div class="txt">
+              <h3>Search for rides</h3>
+              <p>Enter where you're coming from and the time you arrive in the event's city.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="card app">
+                <div class="sheet-title">Find a ride</div>
+                <div class="route"><div><i class="dot"></i>Portland International Airport</div><div><i class="dot to"></i>Portland Tango Festival</div></div>
+                <div class="when-row"><span>Jan 15</span><span>Arrive by ▾</span><span>2:30 PM</span></div>
+                <div class="matching"><span><b>Matching</b><small>Within ±1 hour</small></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></div>
+                <div class="big-btn">Search matches</div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">3</span>
+            <div class="txt">
+              <h3>Join a carpool or share a taxi</h3>
+              <p>Ask to join an existing carpool, or invite another dancer arriving around the same time to share a taxi.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="card results">
+                <div class="lbl">Carpools with seats available</div>
+                <div class="result">
+                  <span class="av sq">MK</span>
+                  <div class="t"><b>Maya K.</b><span class="r">Portland International Airport → Portland Tango Festival</span><span class="m">Jan 15 · Leave around 2:45 PM (±30 min)</span><span class="s">2 seats open</span><span class="cta">Request to Join</span></div>
+                </div>
+                <div class="lbl">Dancers looking to share a ride</div>
+                <div class="result">
+                  <span class="av c2">TR</span>
+                  <div class="t"><b>Tomás R.</b><span class="r">Portland International Airport → Portland Tango Festival</span><span class="m">Jan 15 · Arrive by 3:00 PM</span><span class="cta">Invite to carpool</span></div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">4</span>
+            <div class="txt">
+              <h3>No one yet? Post your ride</h3>
+              <p>If no one is showing up around your time, post your ride and check back later. Watch for invitations from other dancers in your activity feed.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="card results none">
+                <b>No one matches this route yet</b>
+                <p>Post your request and you'll show up for anyone who searches this route later — we'll notify you when someone does.</p>
+                <div class="acts"><span class="go">Post my request</span><span>Not now</span></div>
+              </div>
+              <div class="lbl out">Activity</div>
+              <div class="card notif">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+                <p>Lena S. invited you to share a ride<small>Just now</small></p>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">5</span>
+            <div class="txt">
+              <h3>Check their profile</h3>
+              <p>Look at the person's social media profile before you agree. Favor dancers you have connections in common with.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="card">
+                <div class="person">
+                  <span class="av">LS<span class="fbb">f</span></span>
+                  <div class="t">
+                    <div class="name"><b>Lena S.</b><span class="fb">Facebook ↗</span></div>
+                    <div class="tags"><span class="tag ok">✓ Verified</span><span class="tag">6 trips</span></div>
+                    <div class="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Portland Tango Festival · Jan 15 – 18</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">6</span>
+            <div class="txt">
+              <h3>Agree and share WhatsApp</h3>
+              <p>Once you've both agreed to share a ride, you can share your WhatsApp contacts and sort out the details directly.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="card contacts">
+                <div class="lbl">Contacts</div>
+                <div class="who"><span class="av">LS</span><b>Lena S.</b></div>
+                <div class="links"><span><svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Facebook</span><span><svg viewBox="0 0 24 24" fill="#25A35A"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</span></div>
+                <span class="sharing">✓ Sharing my WhatsApp</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">7</span>
+            <div class="txt">
+              <h3>Rooms work the same way</h3>
+              <p>Looking for a roommate or have a spare bed? <b>Search</b> for a match, <b>join</b> or <b>invite</b>, or <b>post</b> your own and check back. Once you <b>agree</b>, share WhatsApp contacts.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="tabs"><span>Rides</span><span class="on">Rooms</span></div>
+              <div class="group">Room sharing</div>
+              <div class="opt"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a4 4 0 0 1 4 4v2"/></svg></span><div class="t"><b>Find a roommate</b><small>No reservation yet? Find a spare bed or someone to book with.</small></div><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></div>
+              <div class="opt"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.5"/></svg></span><div class="t"><b>Offer a spare bed</b><small>Already booked? Share your room with a dancer.</small></div><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg></div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">8</span>
+            <div class="txt">
+              <h3>Request a local host</h3>
+              <p>Prefer to stay with a local dancer? Request a local host. If one or more hosts near the event are available, they'll show up in your list.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="sec">
+                <div class="sec-title">Available hosts <span class="count">1</span></div>
+                <span class="sec-sub">Hosts in the area who are available</span>
+              </div>
+              <div class="card">
+                <div class="person">
+                  <span class="av c4">A<span class="fbb">f</span></span>
+                  <div class="t">
+                    <div class="name"><b>Andrew</b><span class="fb">Facebook ↗</span></div>
+                    <span class="meta">Sellwood</span>
+                    <span class="meta">Private bedroom · English, Spanish</span>
+                    <span class="meta">Hosts for free</span>
+                  </div>
+                </div>
+                <div class="ask">Request dates</div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container band" aria-labelledby="cta-heading">
+      <div class="inner">
+        <div>
+          <h2 id="cta-heading">Ready for your next festival?</h2>
+          <p>Join our beta, then join your event to start finding rides and rooms.</p>
+        </div>
+        <a class="signup" href="contact.html?topic=beta">Join our beta</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Connectango. All rights reserved.</span>
+      <nav>
+        <a href="terms.html">Terms of Use</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="community-guidelines.html">Community Guidelines</a>
+        <a href="personal-safety.html">Personal Safety</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
